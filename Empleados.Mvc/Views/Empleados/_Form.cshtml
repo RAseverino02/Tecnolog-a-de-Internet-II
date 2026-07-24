@@ -1,0 +1,64 @@
+@model Empleados.Mvc.ModelosVista.Empleados.ModeloFormularioEmpleado
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input asp-for="Id" type="hidden" />
+<input asp-for="FotoRuta" type="hidden" />
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Apellido" class="form-label"></label>
+        <input asp-for="Apellido" class="form-control" />
+        <span asp-validation-for="Apellido" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DepartamentoId" class="form-label"></label>
+        <select asp-for="DepartamentoId" asp-items="Model.Departamentos" class="form-select">
+            <option value="">Seleccione...</option>
+        </select>
+        <span asp-validation-for="DepartamentoId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Puesto" class="form-label"></label>
+        <input asp-for="Puesto" class="form-control" />
+        <span asp-validation-for="Puesto" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Salario" class="form-label"></label>
+        <input asp-for="Salario" class="form-control" />
+        <span asp-validation-for="Salario" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="FechaNacimiento" class="form-label"></label>
+        <input asp-for="FechaNacimiento" type="date" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="FechaContratacion" class="form-label"></label>
+        <input asp-for="FechaContratacion" type="date" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" class="form-control" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CorreoElectronico" class="form-label"></label>
+        <input asp-for="CorreoElectronico" class="form-control" />
+        <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Direccion" class="form-label"></label>
+        <input asp-for="Direccion" class="form-control" />
+        <span asp-validation-for="Direccion" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Foto" class="form-label"></label>
+        <input asp-for="Foto" type="file" class="form-control" accept="image/png,image/jpeg,image/webp" />
+    </div>
+</div>
+<div class="mt-4">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+</div>

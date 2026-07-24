@@ -1,0 +1,45 @@
+@model IReadOnlyList<Empleados.Data.Entidades.Departamento>
+
+@{
+    ViewData["Title"] = "Departamentos";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Departamentos</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Crear" class="btn btn-primary">Crear departamento</a>
+    }
+</div>
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Activo</th>
+            <th class="text-end">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var departamento in Model)
+    {
+        <tr>
+            <td>@departamento.Nombre</td>
+            <td>@departamento.Descripcion</td>
+            <td>@(departamento.EstaActivo ? "Si" : "No")</td>
+            <td class="text-end">
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Editar" asp-route-id="@departamento.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <form asp-action="Eliminar" asp-route-id="@departamento.Id" method="post" class="d-inline" onsubmit="return confirm('Confirmar eliminacion');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

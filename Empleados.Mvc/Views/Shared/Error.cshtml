@@ -1,0 +1,22 @@
+@model ModeloVistaError
+@{
+    ViewData["Title"] = "Error";
+}
+<h1 class="text-danger">Error.</h1>
+<h2 class="text-danger">Ocurrio un error al procesar la solicitud.</h2>
+@if (Model.MostrarIdSolicitud)
+{
+    <p>
+        <strong>Id de solicitud:</strong> <code>@Model.IdSolicitud</code>
+    </p>
+}
+<h3>Modo de desarrollo</h3>
+<p>
+    Cambiar al ambiente <strong>Development</strong> mostrara informacion mas detallada sobre el error ocurrido.
+</p>
+<p>
+    <strong>El ambiente Development no debe estar habilitado en aplicaciones publicadas.</strong>
+    Puede mostrar informacion sensible de las excepciones a los usuarios finales.
+    Para depuracion local, configure la variable de ambiente <strong>ASPNETCORE_ENVIRONMENT</strong> con el valor <strong>Development</strong>
+    y reinicie la aplicacion.
+</p>

@@ -1,0 +1,13 @@
+@model Empleados.Mvc.ModelosVista.Departamentos.ModeloFormularioDepartamento
+
+@{
+    ViewData["Title"] = "Crear departamento";
+}
+<h1 class="h3 mb-3">Crear departamento</h1>
+<form asp-action="Crear" method="post">
+    <partial name="_Form" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

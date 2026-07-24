@@ -1,0 +1,13 @@
+@model Empleados.Mvc.ModelosVista.Empleados.ModeloFormularioEmpleado
+
+@{
+    ViewData["Title"] = "Editar empleado";
+}
+<h1 class="h3 mb-3">Editar empleado</h1>
+<form asp-action="Editar" method="post" enctype="multipart/form-data">
+    <partial name="_Form" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
